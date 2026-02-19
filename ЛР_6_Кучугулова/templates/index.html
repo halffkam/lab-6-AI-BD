@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Классификатор ирисов Фишера</title>
+    <link rel="stylesheet" href="../static/styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Классификатор ирисов Фишера</h1>
+
+        {% if error %}
+        <div class="error">
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+        <form action="/predict" method="post" class="form-container">
+            <div class="form-group">
+                <label for="sepal_length">Длина чашелистика (sepal length, см):</label>
+                <input type="number" step="0.1" id="sepal_length" name="sepal_length"
+                    value="{{ sepal_length if sepal_length else '5.1' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="sepal_width">Ширина чашелистика (sepal width, см):</label>
+                <input type="number" step="0.1" id="sepal_width" name="sepal_width"
+                    value="{{ sepal_width if sepal_width else '3.5' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="petal_length">Длина лепестка (petal length, см):</label>
+                <input type="number" step="0.1" id="petal_length" name="petal_length"
+                    value="{{ petal_length if petal_length else '1.4' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="petal_width">Ширина лепестка (petal width, см):</label>
+                <input type="number" step="0.1" id="petal_width" name="petal_width"
+                    value="{{ petal_width if petal_width else '0.2' }}" required>
+            </div>
+
+            <button type="submit" class="btn">Определить вид ириса</button>
+        </form>
+        <form action="/display_name" method="post">
+            <label for="first_name">Ваше имя</label>
+            <input type="text" id="first_name" name="first_name">
+            <button type="submit" class="btn">Отправить</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            <h2>📊 Результат классификации</h2>
+            <div class="prediction">
+                <p><strong>Предсказанный вид:</strong> <span class="predicted-class">{{ prediction }}</span></p>
+                <p><strong>Вероятности:</strong></p>
+                <ul>
+                    {% for class_name, prob in probabilities.items() %}
+                    <li>Iris {{ class_name }}: {{ prob }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="input-params">
+                <h3>Введенные параметры:</h3>
+                <ul>
+                    <li>Длина чашелистика: {{ sepal_length }} см</li>
+                    <li>Ширина чашелистика: {{ sepal_width }} см</li>
+                    <li>Длина лепестка: {{ petal_length }} см</li>
+                    <li>Ширина лепестка: {{ petal_width }} см</li>
+                </ul>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="info">
+            <h3>📝 Описание параметров:</h3>
+            <ul>
+                <li><strong>Sepal Length</strong> - длина чашелистика в сантиметрах</li>
+                <li><strong>Sepal Width</strong> - ширина чашелистика в сантиметрах</li>
+                <li><strong>Petal Length</strong> - длина лепестка в сантиметрах</li>
+                <li><strong>Petal Width</strong> - ширина лепестка в сантиметрах</li>
+            </ul>
+        </div>
+    </div>
+</body>
+
+</html>
